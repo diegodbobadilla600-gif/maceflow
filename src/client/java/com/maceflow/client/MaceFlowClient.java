@@ -3,8 +3,6 @@ package com.maceflow.client;
 import java.util.List;
 import java.util.function.Predicate;
 
-import org.lwjgl.glfw.GLFW;
-
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -18,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
@@ -45,21 +42,21 @@ public class MaceFlowClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("maceflow", "main"));
 
-		spearKey = reg("key.maceflow.spearboost", GLFW.GLFW_KEY_R, category);
-		pearlKey = reg("key.maceflow.pearlcatch", GLFW.GLFW_KEY_B, category);
-		toggleSpear = reg("key.maceflow.toggle_spearboost", GLFW.GLFW_KEY_UNKNOWN, category);
-		toggleStun = reg("key.maceflow.toggle_stunslam", GLFW.GLFW_KEY_UNKNOWN, category);
-		togglePearl = reg("key.maceflow.toggle_pearlcatch", GLFW.GLFW_KEY_UNKNOWN, category);
+		spearKey = reg("key.maceflow.spearboost", InputConstants.KEY_R, category);
+		pearlKey = reg("key.maceflow.pearlcatch", InputConstants.KEY_B, category);
+		toggleSpear = reg("key.maceflow.toggle_spearboost", -1, category);
+		toggleStun = reg("key.maceflow.toggle_stunslam", -1, category);
+		togglePearl = reg("key.maceflow.toggle_pearlcatch", -1, category);
 
 		ClientTickEvents.END_CLIENT_TICK.register(MaceFlowClient::tick);
 	}
 
 	private static KeyMapping reg(String name, int key, KeyMapping.Category category) {
-		return KeyMappingHelper.registerKeyMapping(new KeyMapping(name, InputConstants.Type.KEYSYM, key, category));
+		return KeyMappingHelper.registerKeyMapping(new KeyMapping(name, key, category));
 	}
 
 	private static void say(Minecraft mc, String text) {
-		mc.gui.getChat().addMessage(Component.literal("[MaceFlow] " + text));
+		if (mc.player != null) mc.player.sendSystemMessage(Component.literal("[MaceFlow] " + text));
 	}
 
 	private static void tick(Minecraft mc) {
@@ -85,13 +82,6 @@ public class MaceFlowClient implements ClientModInitializer {
 
 		macro.tick(mc);
 		if (cooldown > 0) cooldown--;
-
-		// Não faz nada com menu aberto
-		if (mc.screen != null) {
-			while (spearKey.consumeClick()) { }
-			while (pearlKey.consumeClick()) { }
-			return;
-		}
 
 		while (spearKey.consumeClick()) {
 			if (spearBoostOn && !macro.isRunning()) startSpearBoost(mc, player);
@@ -139,7 +129,7 @@ public class MaceFlowClient implements ClientModInitializer {
 		spearCycle = (spearCycle + 1) % spears.size();
 		int slot = spears.get(spearCycle);
 		macro.then(0, () -> select(player, slot));
-		macro.then(1, () -> KeyMapping.click(InputConstants.Type.MOUSE.getOrCreate(GLFW.GLFW_MOUSE_BUTTON_LEFT)));
+		macro.then(1, () -> KeyMapping.click(mc.options.keyAttack.getDefaultKey()));
 		macro.then(3, () -> select(player, original));
 	}
 
@@ -159,12 +149,10 @@ public class MaceFlowClient implements ClientModInitializer {
 		macro.then(0, () -> {
 			select(player, axe);
 			mc.gameMode.attack(player, living);
-			player.swing(InteractionHand.MAIN_HAND);
 		});
 		macro.then(1, () -> {
 			select(player, mace);
 			mc.gameMode.attack(player, living);
-			player.swing(InteractionHand.MAIN_HAND);
 		});
 		macro.then(1, () -> select(player, original));
 		cooldown = 12;
@@ -190,7 +178,7 @@ public class MaceFlowClient implements ClientModInitializer {
 		// espera a pérola aparecer no mundo (até ~6 ticks)
 		macro.thenTry(1, 6, m -> {
 			List<Entity> found = m.level.getEntities(player, player.getBoundingBox().inflate(8.0),
-					e -> e.getType() == EntityType.ENDER_PEARL);
+					e -> BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals("ender_pearl"));
 			Entity best = null;
 			double bestDist = Double.MAX_VALUE;
 			for (Entity e : found) {
