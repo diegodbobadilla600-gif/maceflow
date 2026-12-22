@@ -25,10 +25,8 @@ jobs:
               mv "$file.decoded" "$file"
             fi
           done
-      - name: Inspect key capture implementation
-        shell: bash
-        run: |
-          sed -n '365,440p' src/client/java/com/maceflow/client/MaceFlowScreen.java
+      - name: Guard SDL key remapping
+        run: python3 scripts/patch_sources.py
       - name: Grant execute permission
         run: chmod +x ./gradlew
       - name: Build mod
