@@ -1,0 +1,1 @@
+MaceFlowClient.java is now stored as UTF-8 Java source, not compressed bytes.
