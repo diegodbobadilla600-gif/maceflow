@@ -1,23 +1,38 @@
-name: build
+name: Build MaceFlow 2.7.2
 on: [push, workflow_dispatch]
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - name: checkout
+      - name: Checkout
         uses: actions/checkout@v4
-      - name: setup jdk
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           java-version: '25'
           distribution: 'microsoft'
-      - name: permissao do gradlew
+      - name: Restore Java source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in \
+            src/client/java/com/maceflow/client/MaceFlowClient.java \
+            src/client/java/com/maceflow/client/MaceFlowScreen.java \
+            src/client/java/com/maceflow/client/Macro.java; do
+            if gzip -t "$file" 2>/dev/null; then
+              gzip -dc "$file" > "$file.decoded"
+              mv "$file.decoded" "$file"
+            fi
+          done
+      - name: Grant execute permission
         run: chmod +x ./gradlew
-      - name: build
-        run: ./gradlew build
-      - name: guardar o jar
+      - name: Build mod
+        run: ./gradlew --no-daemon clean build
+      - name: Upload JAR files
         uses: actions/upload-artifact@v4
         with:
-          name: MaceFlow-jar
-          path: build/libs/
+          name: MaceFlow-2.7.2-JAR
+          path: |
+            build/libs/maceflow-2.7.2.jar
+          if-no-files-found: error
