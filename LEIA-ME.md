@@ -1,16 +1,12 @@
-# MaceFlow para Minecraft 26.3 (Fabric)
+# MaceFlow 2.7.2 para Minecraft Java 26.3 (Fabric)
 
-Funções: **SpearBoost** (tecla R), **Stun Slam / Shield Breaker** (automático ao segurar o ataque), **Pearl Catch** (tecla B).
-Todas as teclas podem ser mudadas em Opções > Controles > MaceFlow. Existem também teclas (sem atalho padrão) para ligar/desligar cada função.
+Funções: SpearBoost, Stun Slam / Shield Breaker, Pearl Catch, ClickGUI, seleção de temas e teclas configuráveis.
 
-## Como gerar o .jar (sem instalar nada) — GitHub Actions
-1. Crie um repositório no GitHub e envie TODOS os arquivos desta pasta (incluindo a pasta oculta `.github`).
-2. Abra a aba **Actions**. O build roda sozinho (leva uns 3-5 min).
-3. Entre na execução, desça até **Artifacts** e baixe **MaceFlow-jar**.
-4. Dentro do zip, use o arquivo `maceflow-2.7.1.jar` (NÃO o `-sources.jar`).
+## Build
+A branch `maceflow-26.3-v2.7.2` compila com Java 25 e Gradle Wrapper. O workflow GitHub Actions restaura fontes e gera `build/libs/maceflow-2.7.2.jar`.
 
-## Como gerar no PC
-Instale o JDK 25 e rode `./gradlew build` (Windows: `gradlew.bat build`). O .jar fica em `build/libs/`.
+## Instalação
+Minecraft Java 26.3, Fabric Loader 0.19.5+ e Fabric API para 26.3. Coloque o arquivo `maceflow-2.7.2.jar` na pasta `.minecraft/mods`.
 
-## Para jogar
-Minecraft 26.3 + Fabric Loader 0.19.5 ou mais novo + Fabric API (versão 26.3). Coloque o `maceflow-2.7.1.jar` na pasta `mods`.
+## Atalhos padrão
+Menu: Right Shift; SpearBoost: K; Stun Slam toggle: M; Pearl Catch: Delete. Todos podem ser alterados no ClickGUI.
