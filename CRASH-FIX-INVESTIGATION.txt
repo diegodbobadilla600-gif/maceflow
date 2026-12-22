@@ -1,0 +1,1 @@
+Diagnose key capture values from the Minecraft 26.3 crash report.
