@@ -1,0 +1,1 @@
+API compatibility update: chat client message, attack dispatch, and ender pearl class were updated for 26.3.
