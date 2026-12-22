@@ -1,0 +1,1 @@
+Final MaceFlow 2.7.2 crash fix build revision: SDL scancode validation, config migration, safe KeyMapping constructor.
