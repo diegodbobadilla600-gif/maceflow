@@ -1,0 +1,23 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: setup jdk
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: permissao do gradlew
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: guardar o jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaceFlow-jar
+          path: build/libs/
