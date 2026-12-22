@@ -25,6 +25,10 @@ jobs:
               mv "$file.decoded" "$file"
             fi
           done
+      - name: Inspect key capture implementation
+        shell: bash
+        run: |
+          grep -n -E -C 3 'KeyEvent|keycode|scancode|InputConstants|setKey|keyPressed|keyReleased|KEYBOARD|getValue' src/client/java/com/maceflow/client/MaceFlowScreen.java || true
       - name: Grant execute permission
         run: chmod +x ./gradlew
       - name: Build mod
