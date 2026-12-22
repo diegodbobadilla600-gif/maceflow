@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "maceflow",
+	"version": "${version}",
+	"name": "MaceFlow",
+	"description": "SpearBoost, Stun Slam (Shield Breaker) e Pearl Catch para Minecraft 26.3.",
+	"authors": [
+		"MaceFlow"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.maceflow.client.MaceFlowClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
