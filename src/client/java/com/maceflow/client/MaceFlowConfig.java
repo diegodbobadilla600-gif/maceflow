@@ -17,7 +17,7 @@ public final class MaceFlowConfig {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("maceflow.json");
     private static MaceFlowConfig instance = new MaceFlowConfig();
 
-    public int configVersion = 3;
+    public int configVersion = 4;
     public boolean spearBoostEnabled = true;
     public boolean stunSlamEnabled = true;
     public boolean pearlCatchEnabled = true;
@@ -25,7 +25,7 @@ public final class MaceFlowConfig {
     public boolean watermark = true;
     public String theme = "Aqua";
 
-    // SDL scancodes used by Minecraft 26.3.
+    // Minecraft 26.3 SDL scancodes (not GLFW keycodes).
     public int menuKey = InputConstants.KEY_RSHIFT;
     public int spearBoostKey = InputConstants.KEY_K;
     public int stunToggleKey = InputConstants.KEY_M;
@@ -45,9 +45,11 @@ public final class MaceFlowConfig {
             MaceFlowConfig loaded = GSON.fromJson(reader, MaceFlowConfig.class);
             instance = loaded == null ? new MaceFlowConfig() : loaded;
             instance.validate();
+            save();
         } catch (IOException | RuntimeException exception) {
             System.err.println("[MaceFlow] Não foi possível ler maceflow.json; usando padrões. " + exception.getMessage());
             instance = new MaceFlowConfig();
+            save();
         }
     }
 
@@ -63,13 +65,13 @@ public final class MaceFlowConfig {
     }
 
     private void validate() {
-        if (configVersion < 3) {
-            // Earlier prototype builds stored hard-coded key values before the final SDL port.
+        if (configVersion < 4) {
+            // Reset prototype key values: older builds stored GLFW or unchecked SDL values.
             menuKey = InputConstants.KEY_RSHIFT;
             spearBoostKey = InputConstants.KEY_K;
             stunToggleKey = InputConstants.KEY_M;
             pearlCatchKey = InputConstants.KEY_DELETE;
-            configVersion = 3;
+            configVersion = 4;
         }
         if (theme == null || !theme.matches("Amethyst|Aqua|Rose|Gold|Obsidian")) theme = "Aqua";
         menuKey = validKey(menuKey, InputConstants.KEY_RSHIFT);
@@ -78,7 +80,15 @@ public final class MaceFlowConfig {
         pearlCatchKey = validKey(pearlCatchKey, InputConstants.KEY_DELETE);
     }
 
+    /** True only for an addressable SDL keyboard scancode. */
+    public static boolean isValidScancode(InputConstants.Key key) {
+        return key != null
+                && key.getType() == InputConstants.Type.KEYBOARD
+                && key.getValue() > 0
+                && key.getValue() < 512;
+    }
+
     private static int validKey(int value, int fallback) {
-        return value >= 0 && value <= 512 ? value : fallback;
+        return value > 0 && value < 512 ? value : fallback;
     }
 }
