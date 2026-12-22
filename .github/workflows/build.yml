@@ -28,7 +28,7 @@ jobs:
       - name: Inspect key capture implementation
         shell: bash
         run: |
-          grep -n -E -C 3 'KeyEvent|keycode|scancode|InputConstants|setKey|keyPressed|keyReleased|KEYBOARD|getValue' src/client/java/com/maceflow/client/MaceFlowScreen.java || true
+          sed -n '365,440p' src/client/java/com/maceflow/client/MaceFlowScreen.java
       - name: Grant execute permission
         run: chmod +x ./gradlew
       - name: Build mod
