@@ -44,9 +44,9 @@ public class MaceFlowClient implements ClientModInitializer {
 
 		spearKey = reg("key.maceflow.spearboost", InputConstants.KEY_R, category);
 		pearlKey = reg("key.maceflow.pearlcatch", InputConstants.KEY_B, category);
-		toggleSpear = reg("key.maceflow.toggle_spearboost", 295, category); // F6
-		toggleStun = reg("key.maceflow.toggle_stunslam", 296, category); // F7
-		togglePearl = reg("key.maceflow.toggle_pearlcatch", 297, category); // F8
+		toggleSpear = reg("key.maceflow.toggle_spearboost", InputConstants.KEY_Z, category);
+		toggleStun = reg("key.maceflow.toggle_stunslam", InputConstants.KEY_X, category);
+		togglePearl = reg("key.maceflow.toggle_pearlcatch", InputConstants.KEY_G, category);
 
 		ClientTickEvents.END_CLIENT_TICK.register(MaceFlowClient::tick);
 	}
