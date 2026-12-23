@@ -17,7 +17,7 @@ public final class MaceFlowConfig {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("maceflow.json");
     private static MaceFlowConfig instance = new MaceFlowConfig();
 
-    public int configVersion = 4;
+    public int configVersion = 5;
     public boolean spearBoostEnabled = true;
     public boolean stunSlamEnabled = true;
     public boolean pearlCatchEnabled = true;
@@ -65,13 +65,13 @@ public final class MaceFlowConfig {
     }
 
     private void validate() {
-        if (configVersion < 4) {
+        if (configVersion < 5) {
             // Reset prototype key values: older builds stored GLFW or unchecked SDL values.
             menuKey = InputConstants.KEY_RSHIFT;
             spearBoostKey = InputConstants.KEY_K;
             stunToggleKey = InputConstants.KEY_M;
             pearlCatchKey = InputConstants.KEY_DELETE;
-            configVersion = 4;
+            configVersion = 5;
         }
         if (theme == null || !theme.matches("Amethyst|Aqua|Rose|Gold|Obsidian")) theme = "Aqua";
         menuKey = validKey(menuKey, InputConstants.KEY_RSHIFT);
