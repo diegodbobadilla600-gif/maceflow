@@ -54,8 +54,14 @@ public final class MaceFlowClient implements ClientModInitializer {
 
     private static KeyMapping register(String translationKey, int scancode, KeyMapping.Category category) {
         int safeScancode = scancode > 0 && scancode < 512 ? scancode : InputConstants.KEY_RSHIFT;
-        // Minecraft 26.3's three-argument constructor expects an SDL scancode.
-        return KeyMappingHelper.registerKeyMapping(new KeyMapping(translationKey, safeScancode, category));
+        // Minecraft 26.3 uses SDL physical scancodes. Specify KEYBOARD explicitly;
+        // the legacy 3-argument keysym constructor is not used for SDL bindings.
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                translationKey,
+                InputConstants.Type.KEYBOARD,
+                safeScancode,
+                category
+        ));
     }
 
     private static void tick(Minecraft mc) {
