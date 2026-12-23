@@ -1,0 +1,1 @@
+Crash fix: all four MaceFlow keybindings now use KeyMapping(String, InputConstants.Type.KEYBOARD, int, Category) for Minecraft 26.3.
